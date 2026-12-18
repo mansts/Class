@@ -1,0 +1,112 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>10 «В» класс · Бронь места</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:#192441;font:15px Arial,sans-serif}header{background:white;border-bottom:1px solid #e1e6ef}header div,main,footer{width:min(940px,94%);margin:auto}header div,.top,nav,.legend,.board,.bar{display:flex;align-items:center;gap:12px}header div{height:68px;font-weight:bold;font-size:21px}svg{background:#385bf4;border-radius:11px;padding:7px}.top,.bar{justify-content:space-between}h1{letter-spacing:-1.3px;font-size:34px;margin:28px 0 22px}nav{padding:4px;background:#e5eaf4;border-radius:13px;gap:0}button{border:0;background:none;font:600 14px Arial;color:#596783;cursor:pointer;border-radius:10px;padding:11px 17px}button:disabled{cursor:default}nav .on{background:white;color:#3154e7;box-shadow:0 2px 5px #22376b18}
+section{background:white;border:1px solid #dfe5f0;border-radius:23px;box-shadow:0 8px 28px #20397006;overflow:hidden}.legend{padding:17px 4%;border-bottom:1px solid #edf0f7;font-size:13px;color:#53617d;gap:22px}.legend b{margin-left:auto;color:#24375c}i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;background:#e1ebff;border:1px solid #9cbaff}.busy{background:#dce0e9!important;border-color:#dce0e9!important;color:#748096!important}.pick,#ok{background:#365af5!important;color:white!important;border-color:#365af5!important}
+.board{margin:20px auto;width:56%;justify-content:center;flex-direction:column;gap:9px;font-weight:bold}.board span{background:#203a42;color:#fff;width:100%;text-align:center;font-size:12px;letter-spacing:3px;border-radius:7px;padding:8px;box-shadow:0 3px #b6c2cd;position:relative}.board span:after{content:'';position:absolute;bottom:2px;right:12%;background:white;width:20px;height:3px;border-radius:2px}
+#map{display:grid;grid-template-columns:repeat(3,1fr);gap:8%;padding:0 7% 22px;text-align:center}.row{font-weight:bold;color:#4b5974}.desk{display:flex;background:#f2f5fa;border:1px solid #e3e9f3;border-radius:12px;padding:5px;gap:6px;margin-top:11px;position:relative}.desk button{flex:1;background:#e6efff;border:1px solid #bad0ff;color:#345ac2;padding:10px 0;border-bottom-width:3px}.desk button:enabled:hover{border-color:#385bf4}.desk small{position:absolute;right:105%;top:17px;color:#8490aa}.bar{background:#f8faff;padding:16px 4%;border-top:1px solid #e5eaf3;font-weight:bold}#ok:disabled{opacity:.48}footer{text-align:center;color:#63718c;padding:21px 0;font-size:14px}
+@media(max-width:640px){.top{display:block}h1{font-size:26px;margin:18px 0 12px}nav{margin-bottom:14px}nav button{flex:1}header div{height:56px;font-size:18px}.legend{font-size:11px;gap:8px;padding:12px 3%;flex-wrap:wrap}.board{width:72%;font-size:14px;margin:15px auto}#map{padding:0 3% 16px 7%;gap:3%;font-size:13px}.desk{gap:3px;padding:3px;margin-top:9px}.desk button{font-size:13px;padding:11px 0}.row:not(:first-child) small{display:none}.bar{font-size:13px}.bar button{padding:12px 9px;font-size:13px}footer{font-size:12px}}
+#person{min-width:0;width:160px;border:1px solid #c6d2ea;padding:10px;border-radius:10px;font-size:16px;margin-left:auto}.desk button{min-width:0;overflow-wrap:anywhere}.desk button.named{font-size:12px}.bar{flex-wrap:wrap}#info{flex:1}@media(max-width:640px){#info{flex-basis:100%}#person{flex:1}.desk button.named{font-size:10px}.desk{height:62px}.desk button{padding:1px}.row{display:grid;grid-template-columns:minmax(0,1fr)}#map{grid-template-columns:repeat(3,minmax(0,1fr))}}
+form{margin:10vh auto;background:white;max-width:350px;padding:24px;border-radius:16px}form input{width:100%;padding:12px;margin-bottom:14px;border:1px solid #bcc7df;border-radius:8px;font-size:16px}form button,#exit{background:#365af5;color:white}#exit{margin-left:auto}#error,#msg{color:#a33232;text-align:center}#msg:empty{display:none}[hidden]{display:none!important}.desk{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}.desk .taken{background:#dce0e9;color:#46516a;border-color:#ccd2dd}.desk .sel{background:#365af5;color:white;border-color:#2341b8}.desk button{line-height:1.1}.board{margin-bottom:26px}#info{font-weight:500}@media(max-width:640px){.desk button{padding:1px;font-size:11px}.desk{height:58px}.bar{gap:8px}.legend{gap:8px}} </style>
+<style>
+button,nav,.desk button,#ok,#exit,form button{border-radius:999px}
+button{position:relative;isolation:isolate;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.015em;transition:transform .34s cubic-bezier(.2,1.6,.4,1),background-color .18s,filter .18s}
+button:focus-visible{outline:3px solid #81baff;outline-offset:3px}
+button:enabled:active{transform:scale(.94);transition-duration:80ms;filter:brightness(.94)}
+#ok,#exit,form button,nav .active,.desk button.sel{background:#3078e6!important;color:white!important;border-color:transparent;box-shadow:inset 0 1px 2px #ffffff42,0 2px 5px #205ec41c}
+#ok,form button{min-height:44px;padding-inline:23px;font-weight:600}
+nav{padding:4px;background:#e9eef6}
+nav button{box-shadow:none}
+.desk{border-radius:26px}
+.desk button{border-width:1px;min-height:38px}
+button::after{content:"";pointer-events:none;position:absolute;left:var(--px,50%);top:var(--py,50%);width:var(--size,44px);aspect-ratio:1;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.4);background:radial-gradient(circle,transparent 32%,#fff5 43%,#ffffff96 56%,#cbe4ff40 68%,transparent 72%);filter:blur(1.2px);transition:opacity .32s,transform .38s ease-out}
+button.pressing::after{opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .08s,transform .22s cubic-bezier(.2,1.45,.4,1)}
+button.pressing{z-index:3}
+@media(hover:hover){button:enabled:hover{filter:brightness(1.055)}}
+@media(max-width:640px){#ok{padding-inline:14px}.desk{border-radius:23px}.desk button.named{border-radius:17px}}
+@media(prefers-reduced-motion:reduce){button,button::after{transition:none!important}button:enabled:active{transform:none}button::after{display:none}}
+</style>
+<script>
+(()=>{
+let held
+function release(){
+ if(!held)return
+ const el=held;held=null
+ clearTimeout(el.fadeTimer)
+ el.fadeTimer=setTimeout(()=>el.classList.remove('pressing'),115)
+}
+function point(e){
+ const r=held.getBoundingClientRect()
+ held.style.setProperty('--px',Math.min(r.width,Math.max(0,e.clientX-r.left))+'px')
+ held.style.setProperty('--py',Math.min(r.height,Math.max(0,e.clientY-r.top))+'px')
+ held.style.setProperty('--size',Math.min(48,r.width*.87,r.height*1.12)+'px')
+}
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('button:enabled')
+ if(!b||!e.isPrimary||e.button!==0)return
+ release();held=b;clearTimeout(b.fadeTimer);point(e);b.classList.add('pressing')
+})
+document.addEventListener('pointermove',e=>{if(held&&e.isPrimary)point(e)})
+for(const type of ['pointerup','pointercancel','blur'])window.addEventListener(type,release)
+})()
+</script>
+<header><div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5Q7 3 12 6Q17 3 22 5V19Q17 17 12 20Q7 17 2 19Z M12 6V20"/></svg>10 «В» класс<button id=exit hidden>Выйти</button></div></header>
+<form id=auth hidden><h2>Вход в админку</h2><input id=user placeholder="Логин" autocomplete=username required><input id=pw type=password autocomplete=current-password placeholder="Пароль" required><button>Войти</button><p id=error role=alert></p></form>
+<main id=app hidden><div class=top><h1 id=heading>Схема класса</h1><nav><button id=q3>3 четверть</button><button id=q4>4 четверть</button></nav></div>
+<section><div class=legend><span><i></i>Свободно</span><span><i class=pick></i>Выбрано</span><span><i class=busy></i>Занято</span><b id=count></b></div>
+<div class=board><span>ДОСКА</span></div><div id=map></div>
+<div class=bar><div id=info></div><input id=person placeholder="Имя ученика" maxlength=24 hidden><button id=ok hidden></button></div><p id=msg role=alert></p></section></main>
+<footer>Кто успел тот успел, 3 четверть ставит Классный Руководитель</footer>
+<script>
+const admin=location.pathname.startsWith('/admin'),key=localStorage.seatKey ||= crypto.randomUUID()
+if(admin){document.querySelector('h1').textContent='Рассадка класса'}
+let data=[],q=4,n=0,busy=false
+function label(i){return Math.ceil(i/10)+' ряд · '+(Math.floor((i-1)%10/2)+1)+' парта · '+(i%2?'слева':'справа')}
+function draw(){
+let mine=data.find(x=>x.mine),locked=!admin&&q===3
+if(!admin&&mine)n=mine.id
+let chosen=data.find(x=>x.id===n)
+q3.className=q===3?'active':'';q4.className=q===4?'active':''
+count.textContent='Свободно '+(30-data.length)+' из 30'
+info.textContent=locked?'Места распределяет классный руководитель.':n?label(n)+(chosen?' · '+chosen.name:''):admin?'Нажми на свободное место, чтобы добавить ученика, или на имя, чтобы удалить бронь.':'Выбери левую или правую половину парты.'
+person.hidden=locked||!n||!!chosen
+ok.hidden=locked||!n;ok.disabled=busy
+ok.textContent=chosen?(admin?'Удалить бронь':'Отменить бронь'):admin?'Добавить ученика':'Забронировать'
+map.replaceChildren()
+for(let j=0;j<3;j++){
+let row=document.createElement('div');row.className='row';row.textContent=(j+1)+' ряд';map.append(row)
+for(let d=0;d<5;d++){
+let desk=document.createElement('div');desk.className='desk';desk.innerHTML='<small>'+(d+1)+'</small>';row.append(desk)
+for(let k=1;k<=2;k++){
+let i=j*10+d*2+k,b=document.createElement('button'),x=data.find(a=>a.id===i)
+b.textContent=x?x.name:k===1?'Л':'П';b.title=label(i)+(x?' · '+x.name:'');b.setAttribute('aria-label',b.title)
+b.className=n===i?'sel':x?'taken':'';if(x)b.classList.add('named');b.disabled=locked||(!admin&&!!(mine||x))
+if(x&&x.name.length>15)b.style.fontSize='8px'
+b.onclick=()=>{if(busy)return;n=i;msg.textContent='';draw();
+let fresh=map.querySelectorAll('button')[i-1]
+if(b.classList.contains('pressing')){fresh.style.cssText=b.style.cssText;fresh.classList.add('pressing');setTimeout(()=>fresh.classList.remove('pressing'),130)}
+if(innerWidth<=780)info.scrollIntoView({block:'center',behavior:'smooth'})};desk.append(b)
+}}}}
+async function send(path,method='GET',v){
+return fetch('/api/seats?mode='+path.replace('?','&'),{method,headers:{'content-type':'application/json','x-key':key},body:JSON.stringify(v)})}
+async function sync(method='GET',v){
+if(busy)return
+busy=true;ok.disabled=true;q3.disabled=q4.disabled=true
+try{
+let path=(admin?'admin':'list')+'?q='+q,r=await send(path,method,v)
+if(r.status===409){n=0;msg.textContent='Бронь изменилась. Выбери место заново.';r=await send(path)}
+if(r.status===401){auth.hidden=false;app.hidden=true;exit.hidden=true;return}
+if(!r.ok)throw Error()
+let rows=await r.json()
+if(n&&rows.find(x=>x.id===n)?.name!==data.find(x=>x.id===n)?.name)n=0
+data=rows;if(method!=='GET'){person.value='';n=0}
+app.hidden=false;auth.hidden=true;exit.hidden=!admin;draw()
+}catch{app.hidden=false;msg.textContent='Ошибка связи. Обнови страницу.'}
+finally{busy=false;q3.disabled=q4.disabled=ok.disabled=false}}
+auth.onsubmit=async e=>{e.preventDefault();try{let r=await send('login','POST',{login:user.value,pass:pw.value});pw.value='';if(!r.ok){error.textContent='Проверь логин и пароль';return}sync()}catch{error.textContent='Ошибка связи'}}
+exit.onclick=async()=>{await send('logout','POST',{});location.reload()}
+ok.onclick=()=>{let x=data.find(x=>x.id===n);msg.textContent=''
+if(x){if(confirm('Удалить бронь «'+x.name+'»?'))sync('DELETE',x)}
+else if(person.value.trim())sync('POST',{id:n,name:person.value.trim()});else person.focus()}
+for(let [i,b] of [[3,q3],[4,q4]])b.onclick=()=>{if(q===i)return;q=i;n=0;data=[];person.value=msg.textContent='';map.replaceChildren();ok.hidden=true;info.textContent='Загрузка…';count.textContent='';sync()}
+sync();setInterval(()=>{if(!document.hidden&&!app.hidden&&!n)sync()},15000)
+</script></html>
